@@ -1,0 +1,45 @@
+header{
+    position:sticky;
+    top: 0;
+    font-style:inherit ;
+    color:rgb(249, 246, 240);
+    height: 100px;
+    text-align: center;
+    background-color: rgba(34, 32, 30, 0.868);
+    
+    
+
+}
+
+.im{
+   position: relative;
+   top: -30px;;
+}
+
+body{
+    background-image:url(ezgif-140b16030b7a0d91.gif);
+}
+
+.nav{
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    top: -20px;
+}
+
+nav a{
+    text-decoration: navajowhite;
+    margin-left: 20px;
+    color: rgb(229, 223, 223);
+    font-size: 1rem;
+    font-weight: 500;
+}
+.hero{
+    color: beige;
+}
+.section{
+    color: azure;
+}

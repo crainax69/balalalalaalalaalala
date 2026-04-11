@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CATS-PULL — Warrior Training</title>
+<link rel="stylesheet" href="nor.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frijole&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Frijole&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    h2 {
+        font-family: 'Frijole', cursive;
+    }
+    nav {
+        font-family: 'Frijole', cursive;
+
+    }
+    p{
+      font-family: "Frijole", cursive;
+    }
+  </style>
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --rice: #f5f0e8;
+    --gold: #c8991a;
+    --crimson: #8b1a1a;
+    --ash: #3a3830;
+    --mist: #8c8880;
+    --bamboo: #4a6741;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 100px;
+    background-color: rgba(34, 32, 30, 0.97);
+    border-bottom: 2px solid var(--crimson);
+    color: rgb(249, 246, 240);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    overflow: hidden;
+  }
+
+  
+
+  
+  
+
+  
+
+  .hero {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '武';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14rem;
+    color: rgba(200,153,26,0.03);
+    font-weight: 900;
+    user-select: none;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    position: relative;
+  }
+
+  .hero p {
+    font-size: 0.82rem;
+    color: var(--mist);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    position: relative;
+  }
+
+  .tabs-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    scrollbar-width: none;
+    flex-wrap: wrap;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--mist);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .tab-btn:hover { color: var(--rice); }
+  .tab-btn.active { color: var(--gold); border-bottom: 2px solid var(--crimson); }
+
+  .tab-content {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .tab-content.active { display: block; }
+
+  .muscle-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .muscle-icon {
+    width: 54px; height: 54px;
+    border: 1px solid rgba(200,153,26,0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background: rgba(200,153,26,0.05);
+    flex-shrink: 0;
+  }
+
+  .muscle-info h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .muscle-info p {
+    font-size: 0.8rem;
+    color: var(--mist);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  .exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .exercise-card {
+    background: linear-gradient(145deg, #1c1a18, #141310);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .exercise-card:hover { border-color: rgba(200,153,26,0.3); transform: translateY(-2px); }
+  .exercise-card.open { border-color: rgba(139,26,26,0.5); }
+
+  .exercise-card-header {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .exercise-left { display: flex; align-items: center; gap: 0.75rem; }
+
+  .exercise-num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: rgba(200,153,26,0.25);
+    min-width: 24px;
+  }
+
+  .exercise-name { font-size: 0.92rem; font-weight: 700; color: var(--rice); line-height: 1.2; }
+
+  .exercise-tags { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+
+  .tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  .tag-sets { background: rgba(139,26,26,0.25); color: #e07070; }
+  .tag-reps { background: rgba(200,153,26,0.18); color: #d4a830; }
+  .tag-rest { background: rgba(58,122,170,0.18); color: #70a8d4; }
+  .tag-level-beg { background: rgba(74,103,65,0.25); color: #85b870; }
+  .tag-level-int { background: rgba(139,100,26,0.25); color: #d4a040; }
+  .tag-level-adv { background: rgba(139,26,26,0.25); color: #e07070; }
+
+  .expand-arrow { font-size: 0.65rem; color: var(--mist); transition: transform 0.25s; flex-shrink: 0; }
+  .exercise-card.open .expand-arrow { transform: rotate(180deg); }
+
+  .exercise-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .exercise-card.open .exercise-body { display: block; }
+
+  .exercise-desc { font-size: 0.82rem; color: var(--mist); line-height: 1.7; margin-top: 0.85rem; }
+
+  .steps-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .steps { list-style: none; counter-reset: step; }
+
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--mist);
+    line-height: 1.6;
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .steps li::before {
+    content: counter(step);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--crimson);
+    min-width: 18px;
+    padding-top: 1px;
+  }
+
+  .pro-tip {
+    margin-top: 0.85rem;
+    background: rgba(200,153,26,0.05);
+    border-left: 2px solid var(--gold);
+    padding: 0.6rem 0.85rem;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.78rem;
+    color: var(--mist);
+    line-height: 1.6;
+  }
+
+  .pro-tip span { color: var(--gold); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @media (max-width: 640px) {
+    header { padding: 0 1rem; }
+    .tabs-wrap, .tab-content { padding-left: 1rem; padding-right: 1rem; }
+    .exercise-grid { grid-template-columns: 1fr; }
+    .nav { gap: 0.8rem; }
+    .hero h1 { font-size: 1.5rem; }
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--ash); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>CATS-PULL</h2>
+  <img src="46f166bb64a7a46ee2ea12910ea9dfc5-removebg-preview.png" alt="" height="67px" class="im" translate="yes">
+  <div class="at">
+    <nav class="nav">
+      <a href="index.html">HOME</a>
+      <a href="abt.html">ABOUT</a>
+      <a href="asss.html">DIET</a>
+      <a href="ron.html" class="active">WORKOUT</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Warrior Training Scrolls</h1>
+  <p>Choose your discipline — forge your body</p>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('biceps', this)">💪 Biceps</button>
+    <button class="tab-btn" onclick="switchTab('triceps', this)">🦾 Triceps</button>
+    <button class="tab-btn" onclick="switchTab('chest', this)">🛡 Chest</button>
+    <button class="tab-btn" onclick="switchTab('back', this)">⚔️ Back</button>
+    <button class="tab-btn" onclick="switchTab('shoulders', this)">🗡 Shoulders</button>
+    <button class="tab-btn" onclick="switchTab('abs', this)">🔥 Abs</button>
+    <button class="tab-btn" onclick="switchTab('legs', this)">🦵 Legs</button>
+    <button class="tab-btn" onclick="switchTab('weightloss', this)">⚡ Weight Loss</button>
+  </div>
+</div>
+
+<div class="tab-content active" id="tab-biceps">
+  <div class="muscle-header">
+    <div class="muscle-icon">💪</div>
+    <div class="muscle-info">
+      <h2>Biceps</h2>
+      <p>Build peak arm strength and definition with these pulling movements. Focus on full range of motion and controlled negatives.</p>
+    </div>
+  </div>
+  <div class="exercise-grid" id="grid-biceps"></div>
+</div>
+
+<div class="tab-content" id="tab-triceps">
+  <div class="muscle-header">
+    <div class="muscle-icon">🦾</div>
+    <div class="muscle-info">
+      <h2>Triceps</h2>
+      <p>The triceps make up two-thirds of your arm. Train them hard for sleeve-filling mass and pressing power.</p>
+    </div>
+  </div>
+  <div class="exercise-grid" id="grid-triceps"></div>
+</div>
+
+<div class="tab-content" id="tab-chest">
+  <div class="muscle-header">
+    <div class="muscle-icon">🛡</div>
+    <div class="muscle-info">
+      <h2>Chest</h2>
+      <p>A warrior's armour. Build a thick, powerful chest with compound pressing and focused isolation work.</p>
+    </div>
+  </div>
+  <div class="exercise-grid" id="grid-chest"></div>
+</div>
+
+<div class="tab-content" id="tab-back">
+  <div class="muscle-header">
+    <div class="muscle-icon">⚔️</div>
+    <div class="muscle-info">
+      <h2>Back</h2>
+      <p>The foundation of all strength. A strong back protects your spine and powers every pull and carry in training.</p>
+    </div>
+  </div>
+  <div class="exercise-grid" id="grid-back"></div>
+</div>
+
+<div class="tab-content" id="tab-shoulders">
+  <div class="muscle-header">
+    <div class="muscle-icon">🗡</div>
+    <div class="muscle-info">
+      <h2>Shoulders</h2>
+      <p>Broad shoulders command presence. Hit all three deltoid heads for round, capped shoulders that frame your physique.</p>
+    </div>
+  </div>
+  <div class="exercise-grid" id="grid-shoulders"></div>
+</div>
+
+<div class="tab-content" id="tab-abs">
+  <div class="muscle-header">
+    <div class="muscle-icon">🔥</div>
+    <div class="muscle-info">
+      <h2>Abs & Core</h2>
+      <p>The core is the centre of a warrior's power. Train it for stability, strength and definition.</p>
+    </div>
+  </div>
+  <div class="exercise-grid" id="grid-abs"></div>
+</div>
+
+<div class="tab-content" id="tab-legs">
+  <div class="muscle-header">
+    <div class="muscle-icon">🦵</div>
+    <div class="muscle-info">
+      <h2>Legs</h2>
+      <p>Never skip leg day. Powerful legs carry you through battle — quads, hamstrings, glutes and calves all need attention.</p>
+    </div>
+  </div>
+  <div class="exercise-grid" id="grid-legs"></div>
+</div>
+
+<div class="tab-content" id="tab-weightloss">
+  <div class="muscle-header">
+    <div class="muscle-icon">⚡</div>
+    <div class="muscle-info">
+      <h2>Weight Loss</h2>
+      <p>High-intensity movements that torch calories, spike your heart rate and keep fat burning long after the session ends.</p>
+    </div>
+  </div>
+  <div class="exercise-grid" id="grid-weightloss"></div>
+</div>
+
+<script>
+const DATA = {
+  biceps: [
+    {
+      name: "Barbell Curl", sets: "4", reps: "8–12", rest: "60s", level: "beg",
+      desc: "The king of bicep exercises. Uses a straight or EZ bar to load both bicep heads simultaneously for maximum mass building.",
+      steps: ["Stand upright, feet shoulder-width apart, grip the barbell underhand at hip width.", "Keep elbows pinned to your sides — they should not move forward.", "Curl the bar up toward your chest in a smooth arc, squeezing hard at the top.", "Lower slowly over 2–3 seconds back to the start. Don't let momentum take over."],
+      tip: "Supinate (twist) your wrists outward at the top of the rep for a stronger peak contraction."
+    },
+    {
+      name: "Hammer Curl", sets: "3", reps: "10–14", rest: "60s", level: "beg",
+      desc: "A neutral-grip dumbbell curl that hits the brachialis and brachioradialis alongside the bicep, building overall arm thickness.",
+      steps: ["Hold dumbbells at your sides with a neutral grip (palms facing your thighs).", "Keep your upper arms still and curl both dumbbells up toward your shoulders.", "Pause for a second at the top, then lower with control.", "Can be done alternating or both arms at once."],
+      tip: "Go slightly heavier than your regular curl — hammer grip is a mechanically stronger position."
+    },
+    {
+      name: "Incline Dumbbell Curl", sets: "3", reps: "10–12", rest: "60s", level: "int",
+      desc: "Performed on an incline bench, this curl stretches the long head of the bicep more than any other variation, promoting greater muscle growth.",
+      steps: ["Set a bench to 45–60 degrees. Sit back and let your arms hang straight down.", "Curl both dumbbells up without letting your elbows drift forward.", "The stretched starting position is where the magic happens — don't rush through it.", "Lower slowly back to full extension each rep."],
+      tip: "The bigger the stretch at the bottom, the more you activate the long head. Let your arms fully extend."
+    },
+    {
+      name: "Concentration Curl", sets: "3", reps: "12–15", rest: "45s", level: "beg",
+      desc: "An isolation exercise that eliminates all momentum and forces the bicep to do all the work. Great for targeting the peak.",
+      steps: ["Sit on a bench, rest your elbow on the inside of your thigh.", "Hold a dumbbell with an underhand grip and let it hang.", "Curl it up slowly toward your shoulder, fully squeezing at the top.", "Lower with total control — 3 full seconds down."],
+      tip: "Twist your pinky up and out as you reach the top to maximally contract the bicep peak."
+    },
+    {
+      name: "Cable Curl", sets: "3", reps: "12–15", rest: "45s", level: "beg",
+      desc: "Cables maintain constant tension throughout the entire movement — unlike free weights, there's no easy point in the rep.",
+      steps: ["Attach a straight or EZ bar to a low cable pulley.", "Stand back slightly so there's tension even at the bottom.", "Curl the bar up with elbows tucked, squeeze at the top.", "Control the return — don't let the cable yank your arms back."],
+      tip: "Do a drop set on your last set — finish your reps, drop the weight 20%, go again immediately."
+    },
+    {
+      name: "Chin-Up", sets: "4", reps: "6–10", rest: "90s", level: "int",
+      desc: "The ultimate compound bicep builder. Uses your bodyweight and also trains your lats and core simultaneously.",
+      steps: ["Grip the bar underhand, hands shoulder-width apart.", "Hang with arms fully extended — this is your starting position.", "Pull yourself up until your chin clears the bar, driving elbows down and back.", "Lower slowly over 3 seconds. Full extension at the bottom each rep."],
+      tip: "If you can't do 6 yet, use a resistance band for assistance or do negative-only chin-ups."
+    }
+  ],
+  triceps: [
+    {
+      name: "Close-Grip Bench Press", sets: "4", reps: "6–10", rest: "90s", level: "int",
+      desc: "A compound pressing movement that overloads the triceps with heavy weight. One of the best mass builders for the back of the arm.",
+      steps: ["Lie on a flat bench, grip the bar slightly narrower than shoulder width.", "Lower the bar to your lower chest, keeping elbows close to your body.", "Press back up explosively, fully locking out at the top.", "Don't go too narrow — wrists shouldn't hurt. Shoulder-width is fine."],
+      tip: "Focus on pushing the bar away from you rather than up — this cues tricep activation better."
+    },
+    {
+      name: "Tricep Pushdown", sets: "3", reps: "12–15", rest: "60s", level: "beg",
+      desc: "A cable isolation exercise targeting all three heads of the tricep. Perfect for finishing off your arm workout with a pump.",
+      steps: ["Attach a rope or bar to a high cable pulley.", "Stand close, elbows tucked at your sides, slight forward lean.", "Push the handle down until your arms are fully extended.", "Slowly let it rise back up — don't let elbows flare out."],
+      tip: "Use the rope attachment and spread it apart at the bottom for a stronger contraction."
+    },
+    {
+      name: "Overhead Tricep Extension", sets: "3", reps: "10–12", rest: "60s", level: "beg",
+      desc: "Stretches the long head of the tricep in a way no other exercise can. Essential for full tricep development.",
+      steps: ["Hold a dumbbell with both hands overhead, arms straight.", "Bend at the elbows, lowering the dumbbell behind your head.", "Keep upper arms completely still — only forearms move.", "Press back up to full extension, squeezing triceps hard."],
+      tip: "The stretch at the bottom is where growth happens. Go as low as your mobility allows."
+    },
+    {
+      name: "Skull Crusher", sets: "3", reps: "10–12", rest: "60s", level: "int",
+      desc: "Also called lying tricep extension. Heavy loading through a full stretch makes this one of the best size builders for the triceps.",
+      steps: ["Lie on a bench, hold an EZ bar with arms extended straight up.", "Lower the bar toward your forehead by bending only at the elbows.", "Stop just above your forehead and press back up.", "Keep upper arms perpendicular to the floor throughout."],
+      tip: "Slightly angle the bar back past your head at the bottom — this stretches the long head more."
+    },
+    {
+      name: "Dips (Tricep Focus)", sets: "4", reps: "8–12", rest: "90s", level: "int",
+      desc: "Bodyweight dips with an upright torso place maximum stress on the triceps. Add weight with a belt when bodyweight becomes easy.",
+      steps: ["Grip parallel bars and hold yourself up with arms extended.", "Keep your torso upright and legs straight down.", "Lower until elbows reach 90 degrees, then press back up.", "Fully lock out at the top on every rep."],
+      tip: "Once you can do 15+ reps, add a dip belt with a plate to keep progressing."
+    },
+    {
+      name: "Diamond Push-Up", sets: "3", reps: "12–20", rest: "60s", level: "beg",
+      desc: "A bodyweight tricep exercise you can do anywhere. The narrow hand position shifts stress from chest to triceps.",
+      steps: ["Get into push-up position, place hands together forming a diamond shape.", "Lower your chest toward your hands, keeping elbows pointing back not out.", "Press back up to full arm extension.", "If too hard, do them on your knees until you build strength."],
+      tip: "Keep your core tight and don't let your hips sag — this is also a great core drill."
+    }
+  ],
+  chest: [
+    {
+      name: "Barbell Bench Press", sets: "4", reps: "5–8", rest: "120s", level: "beg",
+      desc: "The ultimate chest exercise. A compound movement that builds raw pressing power and overall chest mass.",
+      steps: ["Lie on a flat bench, feet flat on the floor. Grip the bar slightly wider than shoulders.", "Unrack the bar and lower it to your mid-chest, elbows at about 45 degrees.", "Pause briefly at the chest — no bouncing — then drive it back up explosively.", "Keep your shoulder blades pinched together throughout the set."],
+      tip: "Drive your feet into the floor and think about 'bending the bar' to activate your lats and stabilise the lift."
+    },
+    {
+      name: "Incline Dumbbell Press", sets: "3", reps: "8–12", rest: "90s", level: "beg",
+      desc: "Targets the upper chest — the most visible part from the front. Dumbbells allow a greater range of motion than a barbell.",
+      steps: ["Set a bench to 30–45 degrees. Hold dumbbells at shoulder level.", "Press upward and inward, bringing the dumbbells together at the top.", "Lower slowly until you feel a deep stretch in your upper chest.", "Don't let your elbows drop below the bench level."],
+      tip: "30 degrees hits upper chest. 45 degrees brings in more shoulder. Experiment to find your sweet spot."
+    },
+    {
+      name: "Cable Fly", sets: "3", reps: "12–15", rest: "60s", level: "beg",
+      desc: "Cables maintain tension throughout the entire motion — unlike dumbbells which lose tension at the top. Perfect for chest isolation.",
+      steps: ["Set both cable pulleys to mid height. Stand between them holding both handles.", "With a slight bend in your elbows, bring your hands together in front of you.", "Squeeze your chest hard at the peak contraction for 1 second.", "Open your arms back wide, feeling a full chest stretch."],
+      tip: "Adjust cable height to target different parts of the chest: high = lower chest, low = upper chest."
+    },
+    {
+      name: "Push-Up", sets: "4", reps: "15–25", rest: "60s", level: "beg",
+      desc: "The most fundamental chest exercise. When done with proper form and progression, push-ups build serious chest strength and muscle.",
+      steps: ["Place hands slightly wider than shoulders, body in a straight line.", "Lower your chest to the floor, keeping elbows at a 45 degree angle.", "Push back up explosively, fully extending arms at the top.", "Add a pause at the bottom to eliminate momentum and increase difficulty."],
+      tip: "Elevate your feet to shift emphasis to the upper chest. Use rings or push-up handles for deeper range."
+    },
+    {
+      name: "Dumbbell Pullover", sets: "3", reps: "12–15", rest: "60s", level: "int",
+      desc: "A unique exercise that stretches and loads the chest and lats simultaneously. Great for building chest depth.",
+      steps: ["Lie across a bench with just your upper back supported, feet on the floor.", "Hold a dumbbell with both hands above your chest.", "Lower it behind your head in an arc, keeping a slight elbow bend.", "Pull it back over your chest, squeezing your pecs at the top."],
+      tip: "Go slow and focus on feeling the stretch — this isn't a heavy loading exercise, it's a stretch and squeeze movement."
+    }
+  ],
+  back: [
+    {
+      name: "Deadlift", sets: "4", reps: "4–6", rest: "180s", level: "int",
+      desc: "The most powerful exercise in existence. The deadlift builds the entire posterior chain — lower back, traps, lats, glutes and hamstrings.",
+      steps: ["Stand with the bar over your mid-foot. Hinge at the hips and grip just outside your legs.", "Drop your hips, lift your chest, take a big breath and brace your core.", "Drive through your heels and push the floor away. Bar stays close to your body.", "Lock out at the top — hips forward, shoulders back. Lower with control."],
+      tip: "Think 'push the floor away' rather than 'pull the bar up' — it activates your legs and keeps your back safer."
+    },
+    {
+      name: "Pull-Up", sets: "4", reps: "6–10", rest: "90s", level: "int",
+      desc: "The benchmark of back strength. Pull-ups build width across the lats and create the V-taper physique.",
+      steps: ["Hang from a bar with an overhand grip, hands slightly wider than shoulders.", "Pull your shoulder blades down and back before initiating the pull.", "Drive your elbows toward your hips as you pull yourself up.", "Chin clears the bar = one rep. Lower slowly with full arm extension."],
+      tip: "Think 'elbows to hips' rather than 'pull up' — this cues the lats far better and reduces bicep dominance."
+    },
+    {
+      name: "Barbell Row", sets: "4", reps: "6–10", rest: "90s", level: "int",
+      desc: "A compound horizontal pull that builds thickness through the mid-back, rhomboids and traps.",
+      steps: ["Hinge forward at about 45 degrees, back flat. Grip the bar just outside shoulder width.", "Pull the bar into your lower abdomen, driving elbows back and up.", "Squeeze hard at the top, holding for a second.", "Lower with control — 3 seconds down. Don't let the bar crash down."],
+      tip: "Lead with your elbows, not your hands. Imagining you're 'spreading the bar apart' also helps activate the lats."
+    },
+    {
+      name: "Seated Cable Row", sets: "3", reps: "10–12", rest: "60s", level: "beg",
+      desc: "A great back builder for all levels. The cable provides constant resistance unlike free weights, making every inch of the movement work.",
+      steps: ["Sit at the cable row machine, feet on the pads, slight bend in knees.", "Grip the handle and sit tall — don't lean back excessively.", "Pull the handle into your midsection, driving elbows back.", "Slowly return to the start, feeling a full stretch in your lats."],
+      tip: "Use a pause at the peak contraction and squeeze your shoulder blades together like you're cracking a walnut between them."
+    },
+    {
+      name: "Lat Pulldown", sets: "3", reps: "10–12", rest: "60s", level: "beg",
+      desc: "The assisted version of the pull-up. Perfect for building lat width when you can't yet do full pull-ups.",
+      steps: ["Sit at the pulldown machine, pad across your thighs. Grip the bar wide.", "Lean back slightly and pull the bar down to your upper chest.", "Drive your elbows down and back, squeezing lats at the bottom.", "Slowly let the bar rise back up until arms are fully extended."],
+      tip: "Don't pull behind the neck — it puts your cervical spine at risk. Always pull to the front."
+    },
+    {
+      name: "Face Pull", sets: "3", reps: "15–20", rest: "45s", level: "beg",
+      desc: "Often overlooked but essential for shoulder health and rear delt development. Fixes posture and balances out all that pressing.",
+      steps: ["Set a cable to upper-chest height with a rope attachment.", "Pull the rope toward your face, splitting it apart as it reaches you.", "Elbows should be at shoulder height or slightly above.", "Return slowly, maintaining control throughout."],
+      tip: "Do these every single session — your shoulders will thank you in 6 months."
+    }
+  ],
+  shoulders: [
+    {
+      name: "Overhead Press", sets: "4", reps: "6–8", rest: "120s", level: "beg",
+      desc: "The king of shoulder exercises. A standing barbell press builds raw overhead strength and works all three deltoid heads plus the traps.",
+      steps: ["Hold the bar at shoulder height, hands just outside shoulder width.", "Brace your core, squeeze your glutes and press the bar straight overhead.", "Lock out fully at the top, bar over your ears.", "Lower slowly back to your collarbone and repeat."],
+      tip: "Think about pushing your head through your arms at the top — this keeps the bar path in line and engages your traps."
+    },
+    {
+      name: "Dumbbell Lateral Raise", sets: "4", reps: "12–20", rest: "45s", level: "beg",
+      desc: "Targets the medial (side) deltoid — the muscle responsible for shoulder width. No other exercise builds this the same way.",
+      steps: ["Hold dumbbells at your sides, slight bend in elbows.", "Raise arms out to the sides until parallel to the floor.", "Lead with your elbows, not your wrists — think 'pour water out of a jug.'", "Lower slowly over 3 seconds — the negative is where growth happens."],
+      tip: "Go lighter than your ego wants. Lateral raises with bad form do nothing — 10kg done perfectly beats 20kg done sloppily."
+    },
+    {
+      name: "Arnold Press", sets: "3", reps: "10–12", rest: "60s", level: "int",
+      desc: "Invented by Arnold Schwarzenegger. The rotation through the movement hits all three deltoid heads in a single rep.",
+      steps: ["Start with dumbbells at shoulder height, palms facing you.", "As you press up, rotate your palms outward so they face forward at the top.", "Fully extend overhead, then reverse the rotation on the way back down.", "The rotation should be smooth and controlled throughout."],
+      tip: "Go lighter than a standard press — the rotation makes this harder than it looks."
+    },
+    {
+      name: "Rear Delt Fly", sets: "3", reps: "15–20", rest: "45s", level: "beg",
+      desc: "Targets the rear deltoid — often the most underdeveloped of the three heads. Essential for balanced shoulders and posture.",
+      steps: ["Hinge forward at the hip until your torso is near parallel to the floor.", "Hold dumbbells with arms hanging down, slight bend in elbows.", "Raise both arms out to the sides, squeezing your rear delts at the top.", "Lower slowly — don't let momentum swing the weights."],
+      tip: "Think about bringing your shoulder blades together at the top. This maximises rear delt activation."
+    },
+    {
+      name: "Upright Row", sets: "3", reps: "10–12", rest: "60s", level: "int",
+      desc: "Builds the medial delts and traps simultaneously. Use a wide grip to reduce shoulder impingement risk.",
+      steps: ["Hold a barbell or dumbbells with an overhand grip at hip width or slightly wider.", "Pull straight up along your body until the bar reaches chin height.", "Elbows should be above the bar throughout the movement.", "Lower with control back to the starting position."],
+      tip: "Use a wide grip rather than narrow — narrow grip upright rows are hard on the shoulder joint."
+    }
+  ],
+  abs: [
+    {
+      name: "Plank", sets: "3", reps: "30–60s", rest: "45s", level: "beg",
+      desc: "The foundation of core training. The plank builds isometric strength through the entire trunk — abs, obliques, lower back and glutes.",
+      steps: ["Get into push-up position then lower onto your forearms.", "Body forms a straight line from head to heels — no sagging hips.", "Brace like someone is about to punch you in the stomach.", "Breathe steadily. Don't hold your breath."],
+      tip: "Squeeze your glutes and pull your belly button to your spine. This makes the plank dramatically harder and more effective."
+    },
+    {
+      name: "Hanging Leg Raise", sets: "3", reps: "10–15", rest: "60s", level: "int",
+      desc: "One of the best lower ab exercises. Hanging from a bar eliminates any back support, forcing the core to do all the work.",
+      steps: ["Hang from a pull-up bar with arms fully extended.", "Keeping legs together, raise them until parallel to the floor (or higher).", "Control the descent — don't swing or let legs drop.", "For a bigger challenge, raise legs all the way to touch the bar."],
+      tip: "If you struggle with grip, use straps. Don't let grip fatigue limit your ab training."
+    },
+    {
+      name: "Cable Crunch", sets: "3", reps: "12–15", rest: "60s", level: "int",
+      desc: "Unlike floor crunches, cable crunches allow progressive overload — you can add weight over time just like any other muscle.",
+      steps: ["Kneel in front of a high cable pulley, rope attachment, hold it at your ears.", "Crunch downward, trying to bring your elbows to your knees.", "Round your back — this is a spinal flexion exercise, not a hip flexion one.", "Slowly return to upright. Don't let the weight pull you up — control it."],
+      tip: "Most people do these wrong by hinging at the hip. Focus on ROUNDING the spine, not bending at the waist."
+    },
+    {
+      name: "Bicycle Crunch", sets: "3", reps: "20–30", rest: "45s", level: "beg",
+      desc: "Rated one of the most effective ab exercises by EMG studies. Hits the rectus abdominis and obliques at the same time.",
+      steps: ["Lie on your back, hands behind your head, knees up.", "Bring one knee in and rotate your opposite elbow toward it.", "Extend the other leg out straight as you rotate.", "Alternate sides in a slow, controlled pedalling motion."],
+      tip: "Slow it down — most people rush this exercise. 2 seconds per rotation is far more effective than a frantic pace."
+    },
+    {
+      name: "Ab Wheel Rollout", sets: "3", reps: "8–12", rest: "60s", level: "adv",
+      desc: "One of the hardest ab exercises. Requires full-body tension and places massive demand on the entire anterior core chain.",
+      steps: ["Kneel on the floor, hold the ab wheel with both hands.", "Slowly roll forward, extending your body as close to flat as possible.", "Brace your core the entire time — do NOT let your lower back arch.", "Pull yourself back using your abs, not momentum."],
+      tip: "If you can't do full rollouts, start by rolling to a wall placed close in front of you. Increase distance weekly."
+    },
+    {
+      name: "Russian Twist", sets: "3", reps: "20–30", rest: "45s", level: "beg",
+      desc: "A rotational core exercise targeting the obliques. Adding weight makes this significantly more challenging.",
+      steps: ["Sit on the floor, lean back slightly, feet raised or on the floor.", "Hold a weight or clasp hands together in front of your chest.", "Rotate your torso left, then right — that's one rep.", "Keep your chest up and resist the urge to let your back round."],
+      tip: "Elevate your feet and hold a weight plate for a more challenging version of this exercise."
+    }
+  ],
+  legs: [
+    {
+      name: "Barbell Squat", sets: "4", reps: "5–8", rest: "180s", level: "int",
+      desc: "The king of all exercises. The squat builds leg, glute and core strength like nothing else and triggers full-body muscle growth.",
+      steps: ["Bar sits on your upper traps. Feet shoulder-width apart, toes out slightly.", "Take a big breath, brace your core, and break at the hips and knees together.", "Descend until thighs are at least parallel to the floor.", "Drive through your heels to stand back up. Keep your chest up throughout."],
+      tip: "Video your squat from the side. Most beginners don't realise how shallow their squat actually is."
+    },
+    {
+      name: "Romanian Deadlift", sets: "3", reps: "8–12", rest: "90s", level: "int",
+      desc: "The best hamstring exercise. Focuses on the eccentric stretch of the hamstrings for maximum muscle growth.",
+      steps: ["Hold a barbell at hip height, slight bend in knees.", "Push your hips back and lower the bar along your legs.", "Stop when you feel a deep hamstring stretch — usually just below the knee.", "Drive hips forward to stand back up. Squeeze glutes at the top."],
+      tip: "Think 'hips back' not 'bend over' — the movement is all in the hips, not the lower back."
+    },
+    {
+      name: "Leg Press", sets: "4", reps: "10–15", rest: "90s", level: "beg",
+      desc: "A machine-based quad and glute builder that allows heavy loading without spinal loading. Great for beginners or as a squat supplement.",
+      steps: ["Sit in the leg press machine, feet shoulder-width on the platform.", "Release the safety handles and lower the weight until knees reach 90 degrees.", "Press through your heels back to the start. Don't lock out knees aggressively.", "High foot placement = more glutes. Low foot placement = more quads."],
+      tip: "Don't let your lower back round off the pad at the bottom — this puts your spine in a vulnerable position."
+    },
+    {
+      name: "Walking Lunge", sets: "3", reps: "10 each leg", rest: "60s", level: "beg",
+      desc: "Trains each leg independently, revealing and correcting strength imbalances. Also challenges balance and core stability.",
+      steps: ["Stand tall, step forward into a long stride.", "Lower your back knee toward the floor — it shouldn't slam down.", "Push off your front foot and step forward with the back foot into the next lunge.", "Keep your torso upright. Don't let your front knee cave inward."],
+      tip: "Hold dumbbells to add resistance. Once that's easy, add a barbell on your back."
+    },
+    {
+      name: "Leg Curl", sets: "3", reps: "12–15", rest: "60s", level: "beg",
+      desc: "Isolates the hamstrings. An important counterbalance to quad-dominant exercises like squats and leg press.",
+      steps: ["Lie face down on the leg curl machine, pad just above your heels.", "Curl your legs up as far as possible, squeezing hamstrings hard at the top.", "Lower slowly over 3 seconds.", "Don't let your hips lift off the pad as you curl — keep them grounded."],
+      tip: "Point your toes toward your shins (dorsiflex) to get a stronger hamstring contraction."
+    },
+    {
+      name: "Standing Calf Raise", sets: "4", reps: "15–25", rest: "45s", level: "beg",
+      desc: "Builds the gastrocnemius (the visible calf muscle). Calves respond best to high rep ranges and full range of motion.",
+      steps: ["Stand on the edge of a step with heels hanging off.", "Lower your heels as far as possible for a deep stretch.", "Rise up onto your toes as high as possible, holding for a second at the top.", "Lower slowly. Never bounce at the bottom."],
+      tip: "Calves are notoriously stubborn. Train them 3–4 times per week and always prioritise full range of motion."
+    }
+  ],
+  weightloss: [
+    {
+      name: "Burpee", sets: "4", reps: "10–15", rest: "30s", level: "int",
+      desc: "One of the most calorie-intensive exercises you can do. Combines a squat, push-up and jump into one brutal movement.",
+      steps: ["Start standing. Drop your hands to the floor and kick your feet back into a push-up position.", "Do a push-up (optional but recommended).", "Jump your feet back to your hands and explode upward into a jump.", "Clap your hands overhead at the peak of the jump. Land softly."],
+      tip: "Burpees at 60–70% intensity burn more calories than sprinting in the same time window."
+    },
+    {
+      name: "Jump Rope", sets: "5", reps: "60s", rest: "30s", level: "beg",
+      desc: "One of the most efficient cardio tools available. 10 minutes of jump rope burns roughly the same calories as 30 minutes of jogging.",
+      steps: ["Hold handles at hip height, rope behind your feet.", "Jump with both feet, turning the rope smoothly from your wrists — not arms.", "Stay on the balls of your feet, keep jumps small and controlled.", "As you improve, add double-unders (rope passes twice per jump)."],
+      tip: "Start with 30-second intervals and rest 30 seconds. Work up to continuous 3-minute rounds."
+    },
+    {
+      name: "Mountain Climbers", sets: "4", reps: "30–45s", rest: "30s", level: "beg",
+      desc: "A full-body cardio and core exercise that keeps your heart rate sky high. Think of it as running in a push-up position.",
+      steps: ["Get into a push-up position, body in a straight line.", "Drive one knee toward your chest, then quickly switch legs.", "Keep hips down — don't let them pike up as you speed up.", "The faster you go, the greater the cardiovascular demand."],
+      tip: "Do these immediately after push-ups for a brutal superset that burns double the calories."
+    },
+    {
+      name: "Kettlebell Swing", sets: "4", reps: "15–20", rest: "45s", level: "int",
+      desc: "Combines strength and cardio in one movement. The explosive hip hinge targets glutes, hamstrings and core while torching calories.",
+      steps: ["Stand with feet slightly wider than shoulder width, kettlebell on the floor in front.", "Hinge at the hip, grip the bell and hike it back between your legs.", "Explosively drive your hips forward — the kettlebell floats up to chest height.", "Let it swing back down and hinge again immediately. It's a rhythm, not a lift."],
+      tip: "The power comes from the hip snap, not your arms. Arms just hold on — the glutes do the work."
+    },
+    {
+      name: "Box Jump", sets: "4", reps: "8–10", rest: "60s", level: "int",
+      desc: "A plyometric exercise that builds explosive power and burns serious calories. Trains fast-twitch muscle fibres most other exercises ignore.",
+      steps: ["Stand in front of a sturdy box or platform, feet shoulder-width apart.", "Bend your knees and swing arms back, then explode upward.", "Land softly on top of the box with both feet, absorbing the impact.", "Step down carefully — don't jump down repeatedly, it's hard on your tendons."],
+      tip: "Start with a lower box — form and landing mechanics matter more than box height."
+    },
+    {
+      name: "Battle Ropes", sets: "4", reps: "30s", rest: "30s", level: "beg",
+      desc: "Low-impact, high-intensity. Battle ropes get your heart rate up fast while also working your shoulders, arms and core.",
+      steps: ["Anchor ropes at mid-height. Stand facing the anchor in an athletic stance.", "Hold one rope in each hand and alternate raising and slamming each arm.", "Keep your core braced and maintain a slight knee bend.", "Try waves, slams, circles or side-to-side variations to keep it interesting."],
+      tip: "30 seconds of battle ropes at full intensity burns roughly the same as a 400m sprint."
+    },
+    {
+      name: "Sprint Intervals", sets: "6–10", reps: "20s sprint / 40s walk", rest: "see reps", level: "int",
+      desc: "HIIT sprinting is the most time-efficient fat loss tool that exists. Short, all-out efforts spike metabolism for hours after the session.",
+      steps: ["Warm up with 5 minutes of walking or light jogging.", "Sprint at 90–100% effort for 20 seconds.", "Walk or jog slowly for 40 seconds to recover.", "Repeat 6–10 times depending on your fitness level."],
+      tip: "Sprint on grass or a track if possible — sprinting on a treadmill is harder to get true max effort."
+    }
+  ]
+};
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  const grid = document.getElementById('grid-' + id);
+  if (grid && grid.innerHTML === '') renderGrid(id);
+}
+
+function renderGrid(id) {
+  const exercises = DATA[id];
+  const grid = document.getElementById('grid-' + id);
+  if (!exercises || !grid) return;
+  grid.innerHTML = exercises.map((ex, i) => {
+    const levelClass = { beg: 'tag-level-beg', int: 'tag-level-int', adv: 'tag-level-adv' }[ex.level];
+    const levelLabel = { beg: 'Beginner', int: 'Intermediate', adv: 'Advanced' }[ex.level];
+    return `
+    <div class="exercise-card" id="card-${id}-${i}" onclick="toggleCard('${id}', ${i})">
+      <div class="exercise-card-header">
+        <div class="exercise-left">
+          <div class="exercise-num">0${i+1}</div>
+          <div class="exercise-name-wrap">
+            <div class="exercise-name">${ex.name}</div>
+            <div class="exercise-tags">
+              <span class="tag tag-sets">${ex.sets} sets</span>
+              <span class="tag tag-reps">${ex.reps} reps</span>
+              <span class="tag tag-rest">${ex.rest} rest</span>
+              <span class="tag ${levelClass}">${levelLabel}</span>
+            </div>
+          </div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="exercise-body">
+        <p class="exercise-desc">${ex.desc}</p>
+        <div class="steps-title">How to perform</div>
+        <ol class="steps">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        <div class="pro-tip"><span>Shinobi Tip ⚔</span> — ${ex.tip}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(id, i) {
+  document.getElementById(`card-${id}-${i}`).classList.toggle('open');
+}
+
+renderGrid('biceps');
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+header {
+    display: flex;
+    flex-direction: column; /* stack items vertically */
+    align-items: center;    /* center horizontally */
+    justify-content: center; /* optional, adjust vertical spacing */
+    height: auto;           /* allow height to grow with content */
+    
+  }
+header {
+    
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 100px;
+    text-align: center;
+    background-color: rgba(34, 32, 30, 0.465);
+    border-bottom: 2px solid var(--crimson);
+    color: rgb(249, 246, 240);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    overflow: hidden;
+  }
+
+  body{
+    background-image: url(ezgif-140b16030b7a0d91.gif);
+    background-attachment: fixed;
+}
+  
+  
+  
+
+  .im {
+    position: relative;
+    top: 0px;
+  }
+
+
+
+  .nav{
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    top: -20px;
+}
+
+nav a{
+    text-decoration: navajowhite;
+    margin-left: 20px;
+    color: rgb(229, 223, 223);
+    font-size: 1rem;
+    font-weight: 500;
+}

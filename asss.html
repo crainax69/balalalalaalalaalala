@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShadowFuel — Warrior Diet Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="saa.css">
+<link href="https://fonts.googleapis.com/css2?family=Frijole&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    h2 {
+        font-family: 'Frijole', cursive;
+    }
+    nav {
+        font-family: 'Frijole', cursive;
+
+    }
+  </style>
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --rice: #f5f0e8;
+    --parchment: #ece5d4;
+    --gold: #c8991a;
+    --crimson: #8b1a1a;
+    --ash: #3a3830;
+    --mist: #8c8880;
+    --bamboo: #4a6741;
+    --shadow: rgba(0,0,0,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  
+
+  /* Header */
+
+  
+
+  
+
+ 
+
+  
+
+  
+
+  
+  .rank-banner {
+    background: linear-gradient(135deg, #1a0a0a, #2a1010);
+    border: 1px solid rgba(200,153,26,0.3);
+    border-left: 4px solid var(--crimson);
+    margin: 1.5rem 2rem;
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .rank-info { display: flex; align-items: center; gap: 1rem; }
+  .rank-badge { font-size: 2rem; }
+  .rank-text .rank-label { font-size: 0.7rem; color: var(--mist); letter-spacing: 0.2em; text-transform: uppercase; }
+  .rank-text .rank-name { font-family: 'Noto Serif JP', serif; font-size: 1.15rem; color: var(--gold); font-weight: 700; }
+  .rank-xp { display: flex; align-items: center; gap: 1rem; }
+
+  .xp-bar-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+  .xp-label { font-size: 0.7rem; color: var(--mist); letter-spacing: 0.15em; }
+  .xp-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; border: 1px solid rgba(200,153,26,0.2); }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold)); border-radius: 4px; transition: width 0.8s ease; }
+
+  main { padding: 0 2rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+  .section-label { display: flex; align-items: center; gap: 0.75rem; margin: 2rem 0 1rem; }
+  .section-label::before { content: ''; display: block; width: 3px; height: 18px; background: var(--crimson); border-radius: 2px; }
+  .section-label h2 { font-family: 'Noto Serif JP', serif; font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mist); }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 0.5rem; }
+
+  .stat-card {
+    background: linear-gradient(145deg, #1c1a18, #141310);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 1.1rem 1.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: rgba(200,153,26,0.3); }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-left: 20px solid transparent;
+    border-top: 20px solid rgba(200,153,26,0.15);
+  }
+
+  .stat-card .stat-icon { font-size: 1.1rem; margin-bottom: 0.4rem; display: block; }
+  .stat-card .stat-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mist); margin-bottom: 0.3rem; }
+  .stat-card .stat-value { font-family: 'Noto Serif JP', serif; font-size: 1.6rem; font-weight: 900; color: var(--rice); line-height: 1; }
+  .stat-card .stat-unit { font-size: 0.75rem; color: var(--mist); margin-left: 3px; }
+  .stat-card .stat-goal { font-size: 0.7rem; color: var(--mist); margin-top: 0.4rem; }
+  .stat-card .mini-bar { height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-top: 0.6rem; overflow: hidden; }
+  .stat-card .mini-fill { height: 100%; border-radius: 2px; transition: width 0.8s ease; }
+
+  .fill-cals { background: var(--crimson); }
+  .fill-protein { background: var(--gold); }
+  .fill-carbs { background: var(--bamboo); }
+  .fill-fat { background: #7a5c8a; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start; }
+
+  @media (max-width: 780px) {
+    .two-col { grid-template-columns: 1fr; }
+    header, main { padding-left: 1rem; padding-right: 1rem; }
+    .rank-banner { margin-left: 1rem; margin-right: 1rem; }
+    .nav { gap: 0.8rem; }
+  }
+
+  .food-log { background: #141310; border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; overflow: hidden; }
+
+  .food-log-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .food-log-header h3 { font-family: 'Noto Serif JP', serif; font-size: 0.95rem; font-weight: 700; color: var(--rice); }
+
+  .meal-group { border-bottom: 1px solid rgba(255,255,255,0.04); }
+
+  .meal-group-header {
+    padding: 0.6rem 1.25rem;
+    background: rgba(200,153,26,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .meal-group-header:hover { background: rgba(200,153,26,0.08); }
+  .meal-group-header .meal-name { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 0.5rem; }
+  .meal-group-header .meal-cals { font-size: 0.78rem; color: var(--mist); }
+
+  .food-items { padding: 0.25rem 0; }
+
+  .food-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.55rem 1.25rem;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .food-item:hover { background: rgba(255,255,255,0.03); }
+
+  .food-item::before {
+    content: '刃';
+    position: absolute;
+    left: 0.5rem;
+    font-size: 0.5rem;
+    color: var(--crimson);
+    opacity: 0.5;
+  }
+
+  .food-name { font-size: 0.88rem; color: var(--rice); }
+  .food-macros { font-size: 0.72rem; color: var(--mist); text-align: right; white-space: nowrap; }
+  .food-cals { font-size: 0.88rem; color: var(--rice); font-weight: 700; text-align: right; min-width: 48px; }
+
+  .delete-btn {
+    background: none;
+    border: none;
+    color: #4a3535;
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: color 0.15s, background 0.15s;
+    margin-left: 4px;
+  }
+
+  .delete-btn:hover { color: var(--crimson); background: rgba(139,26,26,0.1); }
+
+  .add-food-form {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    background: rgba(200,153,26,0.02);
+  }
+
+  .add-food-form h4 { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mist); margin-bottom: 0.75rem; }
+
+  .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .form-row-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6rem; margin-bottom: 0.75rem; }
+
+  .form-group label { display: block; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mist); margin-bottom: 4px; }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--rice);
+    border-radius: 4px;
+    padding: 0.5rem 0.65rem;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: #1c1a18; }
+
+  .btn-add {
+    width: 100%;
+    padding: 0.65rem;
+    background: var(--crimson);
+    color: var(--rice);
+    border: none;
+    border-radius: 4px;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-add::before { content: '⚔ '; font-size: 0.85rem; }
+  .btn-add:hover { background: #a82020; }
+  .btn-add:active { transform: scale(0.98); }
+
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+  .calorie-ring-card { background: #141310; border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; padding: 1.25rem; text-align: center; }
+  .calorie-ring-card h3 { font-family: 'Noto Serif JP', serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mist); margin-bottom: 1rem; }
+
+  .ring-container { position: relative; width: 160px; height: 160px; margin: 0 auto 1rem; }
+  .ring-container svg { transform: rotate(-90deg); }
+
+  .ring-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+  .ring-cals { font-family: 'Noto Serif JP', serif; font-size: 1.8rem; font-weight: 900; color: var(--rice); display: block; line-height: 1; }
+  .ring-label { font-size: 0.65rem; letter-spacing: 0.15em; color: var(--mist); text-transform: uppercase; display: block; margin-top: 3px; }
+  .ring-remaining { font-size: 0.82rem; color: var(--mist); margin-top: 0.3rem; }
+  .ring-remaining span { color: var(--gold); font-weight: 700; }
+
+  .macro-breakdown { background: #141310; border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; padding: 1.25rem; }
+  .macro-breakdown h3 { font-family: 'Noto Serif JP', serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mist); margin-bottom: 1rem; }
+
+  .macro-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
+  .macro-icon { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+  .macro-info { flex: 1; }
+  .macro-name { font-size: 0.72rem; color: var(--mist); letter-spacing: 0.1em; margin-bottom: 4px; }
+  .macro-bar { height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+  .macro-bar-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+  .macro-numbers { text-align: right; font-size: 0.78rem; color: var(--rice); font-weight: 700; min-width: 55px; line-height: 1; }
+  .macro-numbers .macro-goal { font-size: 0.65rem; color: var(--mist); font-weight: 400; }
+
+  .tip-card {
+    background: linear-gradient(135deg, #1a0e0e, #12100e);
+    border: 1px solid rgba(200,153,26,0.2);
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tip-card::before {
+    content: '忍';
+    position: absolute;
+    top: -10px; right: 10px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 5rem;
+    color: rgba(200,153,26,0.04);
+    font-weight: 900;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .tip-card h3 { font-family: 'Noto Serif JP', serif; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .tip-card p { font-size: 0.82rem; color: var(--mist); line-height: 1.6; }
+
+  .water-tracker { background: #141310; border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; padding: 1.25rem; }
+  .water-tracker h3 { font-family: 'Noto Serif JP', serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mist); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+
+  .water-cups { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .water-cup {
+    width: 30px; height: 36px;
+    border: 1px solid rgba(58,122,170,0.3);
+    border-radius: 3px 3px 4px 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .water-cup.filled { background: rgba(58,122,170,0.35); border-color: rgba(58,122,170,0.7); }
+  .water-cup:hover { border-color: rgba(58,122,170,0.6); background: rgba(58,122,170,0.15); }
+  .water-cup.filled:hover { background: rgba(58,122,170,0.2); }
+
+  .water-label { font-size: 0.72rem; color: var(--mist); margin-top: 0.6rem; text-align: center; }
+  .water-label span { color: #3a7aaa; font-weight: 700; }
+
+  .toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: #1c1a18;
+    border: 1px solid var(--gold);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+    color: var(--rice);
+    z-index: 1000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    max-width: 280px;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  .kamon-divider { text-align: center; color: rgba(200,153,26,0.2); font-family: 'Noto Serif JP', serif; font-size: 1.2rem; letter-spacing: 1rem; margin: 0.5rem 0; user-select: none; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  
+</style>
+</head>
+<body>
+
+<header>
+  <h2>CATS-PULL</h2>
+  <img src="46f166bb64a7a46ee2ea12910ea9dfc5-removebg-preview.png" alt="" height="67px" class="im" translate="yes">
+  <div class="at">
+    <nav class="nav">
+      <a href="index.html">HOME</a>
+      <a href="abt.html">ABOUT</a>
+      <a href="asss.html">DIET</a>
+      <a href="ron.html">WORKOUT</a>
+    </nav>
+  </div>
+</header>
+
+<div class="rank-banner">
+  <div class="rank-info">
+    <div class="rank-badge">⚔️</div>
+    <div class="rank-text">
+      <div class="rank-label">Current Rank</div>
+      <div class="rank-name" id="rank-name">Shadow Apprentice</div>
+    </div>
+  </div>
+  <div class="rank-xp">
+    <div class="xp-bar-wrap">
+      <div class="xp-label">Discipline XP — <span id="xp-val">0</span> / 500</div>
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%;"></div></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="section-label"><h2>Daily Vitals</h2></div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-icon">🔥</span>
+      <div class="stat-label">Calories</div>
+      <div class="stat-value" id="stat-cals">0<span class="stat-unit">kcal</span></div>
+      <div class="stat-goal">Goal: 2,400</div>
+      <div class="mini-bar"><div class="mini-fill fill-cals" id="bar-cals" style="width:0%"></div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🥩</span>
+      <div class="stat-label">Protein</div>
+      <div class="stat-value" id="stat-prot">0<span class="stat-unit">g</span></div>
+      <div class="stat-goal">Goal: 180g</div>
+      <div class="mini-bar"><div class="mini-fill fill-protein" id="bar-prot" style="width:0%"></div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🍚</span>
+      <div class="stat-label">Carbs</div>
+      <div class="stat-value" id="stat-carb">0<span class="stat-unit">g</span></div>
+      <div class="stat-goal">Goal: 250g</div>
+      <div class="mini-bar"><div class="mini-fill fill-carbs" id="bar-carb" style="width:0%"></div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🫒</span>
+      <div class="stat-label">Fat</div>
+      <div class="stat-value" id="stat-fat">0<span class="stat-unit">g</span></div>
+      <div class="stat-goal">Goal: 80g</div>
+      <div class="mini-bar"><div class="mini-fill fill-fat" id="bar-fat" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="kamon-divider">— 刀 —</div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-label"><h2>Food Scroll</h2></div>
+      <div class="food-log">
+        <div class="food-log-header">
+          <h3>Today's Rations</h3>
+          <span style="font-size:0.75rem;color:var(--mist);" id="log-total-cals">0 kcal total</span>
+        </div>
+
+        <div class="meal-group">
+          <div class="meal-group-header" onclick="toggleMeal('dawn')">
+            <div class="meal-name">🌅 Dawn Meal</div>
+            <div class="meal-cals" id="cals-dawn">0 kcal</div>
+          </div>
+          <div class="food-items" id="items-dawn"></div>
+        </div>
+
+        <div class="meal-group">
+          <div class="meal-group-header" onclick="toggleMeal('midday')">
+            <div class="meal-name">☀️ Midday Feast</div>
+            <div class="meal-cals" id="cals-midday">0 kcal</div>
+          </div>
+          <div class="food-items" id="items-midday"></div>
+        </div>
+
+        <div class="meal-group">
+          <div class="meal-group-header" onclick="toggleMeal('dusk')">
+            <div class="meal-name">🌙 Dusk Ration</div>
+            <div class="meal-cals" id="cals-dusk">0 kcal</div>
+          </div>
+          <div class="food-items" id="items-dusk"></div>
+        </div>
+
+        <div class="meal-group">
+          <div class="meal-group-header" onclick="toggleMeal('shadow')">
+            <div class="meal-name">🌑 Shadow Snack</div>
+            <div class="meal-cals" id="cals-shadow">0 kcal</div>
+          </div>
+          <div class="food-items" id="items-shadow"></div>
+        </div>
+
+        <div class="add-food-form">
+          <h4>Add to scroll</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Food Name</label>
+              <input type="text" id="input-name" placeholder="e.g. Brown Rice, Chicken…" />
+            </div>
+            <div class="form-group">
+              <label>Meal</label>
+              <select id="input-meal">
+                <option value="dawn">Dawn Meal</option>
+                <option value="midday">Midday Feast</option>
+                <option value="dusk">Dusk Ration</option>
+                <option value="shadow">Shadow Snack</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-4">
+            <div class="form-group">
+              <label>Calories</label>
+              <input type="number" id="input-cal" placeholder="0" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Protein (g)</label>
+              <input type="number" id="input-prot" placeholder="0" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Carbs (g)</label>
+              <input type="number" id="input-carb" placeholder="0" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Fat (g)</label>
+              <input type="number" id="input-fat" placeholder="0" min="0" />
+            </div>
+          </div>
+          <button class="btn-add" onclick="addFood()">Log this ration</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="section-label"><h2>Ki Balance</h2></div>
+
+      <div class="calorie-ring-card">
+        <h3>Energy Circle</h3>
+        <div class="ring-container">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+            <circle id="ring-arc" cx="80" cy="80" r="68" fill="none" stroke="url(#ringGrad)" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="427" style="transition: stroke-dashoffset 0.8s ease;"/>
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8b1a1a"/>
+                <stop offset="100%" stop-color="#c8991a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-text">
+            <span class="ring-cals" id="ring-cals">0</span>
+            <span class="ring-label">kcal</span>
+          </div>
+        </div>
+        <div class="ring-remaining">Remaining: <span id="ring-remaining">2,400</span> kcal</div>
+      </div>
+
+      <div class="macro-breakdown">
+        <h3>Macro Balance</h3>
+        <div class="macro-row">
+          <div class="macro-icon">🥩</div>
+          <div class="macro-info">
+            <div class="macro-name">Protein</div>
+            <div class="macro-bar"><div class="macro-bar-fill" id="mb-prot" style="width:0%;background:#c8991a;"></div></div>
+          </div>
+          <div class="macro-numbers"><span id="mn-prot">0</span>g<br><span class="macro-goal">/ 180g</span></div>
+        </div>
+        <div class="macro-row">
+          <div class="macro-icon">🍚</div>
+          <div class="macro-info">
+            <div class="macro-name">Carbohydrates</div>
+            <div class="macro-bar"><div class="macro-bar-fill" id="mb-carb" style="width:0%;background:#4a6741;"></div></div>
+          </div>
+          <div class="macro-numbers"><span id="mn-carb">0</span>g<br><span class="macro-goal">/ 250g</span></div>
+        </div>
+        <div class="macro-row">
+          <div class="macro-icon">🫒</div>
+          <div class="macro-info">
+            <div class="macro-name">Fat</div>
+            <div class="macro-bar"><div class="macro-bar-fill" id="mb-fat" style="width:0%;background:#7a5c8a;"></div></div>
+          </div>
+          <div class="macro-numbers"><span id="mn-fat">0</span>g<br><span class="macro-goal">/ 80g</span></div>
+        </div>
+      </div>
+
+      <div class="water-tracker">
+        <h3>💧 Hydration Scroll</h3>
+        <div class="water-cups" id="water-cups"></div>
+        <div class="water-label"><span id="water-count">0</span> / 8 cups today</div>
+      </div>
+
+      <div class="tip-card">
+        <h3>Shinobi Wisdom</h3>
+        <p id="tip-text">A warrior who neglects his body neglects his mission. Fuel each meal with purpose.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GOALS = { cals: 2400, prot: 180, carb: 250, fat: 80 };
+
+const TIPS = [
+  "A warrior who neglects his body neglects his mission. Fuel each meal with purpose.",
+  "Rice is the sword of endurance. Protein is the blade of strength. Master both.",
+  "The ninja eats to survive. The samurai eats to conquer. Choose your path.",
+  "Discipline in the bowl breeds discipline in the dojo. Log every ration.",
+  "Water is the lifeblood of the shadow warrior. Eight cups, no excuses.",
+  "Protein rebuilds muscle torn in training. Without it, the warrior grows brittle.",
+  "Consistency is the highest form of warrior skill. Track today. Track tomorrow."
+];
+
+let logs = { dawn: [], midday: [], dusk: [], shadow: [] };
+let waterCups = 0;
+
+const RANKS = [
+  { xp: 0, name: "Shadow Apprentice" },
+  { xp: 500, name: "Iron Shinobi" },
+  { xp: 1200, name: "Steel Ronin" },
+  { xp: 2500, name: "Crimson Blade" },
+  { xp: 5000, name: "Dragon Samurai" }
+];
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function rotate() {
+  const idx = Math.floor(Math.random() * TIPS.length);
+  document.getElementById('tip-text').textContent = TIPS[idx];
+}
+
+function buildWaterCups() {
+  const wrap = document.getElementById('water-cups');
+  wrap.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const c = document.createElement('div');
+    c.className = 'water-cup' + (i < waterCups ? ' filled' : '');
+    c.onclick = () => { waterCups = (waterCups === i + 1) ? i : i + 1; buildWaterCups(); updateXP(); };
+    wrap.appendChild(c);
+  }
+  document.getElementById('water-count').textContent = waterCups;
+}
+
+function toggleMeal(meal) {
+  const el = document.getElementById('items-' + meal);
+  el.style.display = el.style.display === 'none' ? '' : 'none';
+}
+
+function addFood() {
+  const name = document.getElementById('input-name').value.trim();
+  const meal = document.getElementById('input-meal').value;
+  const cal = parseFloat(document.getElementById('input-cal').value) || 0;
+  const prot = parseFloat(document.getElementById('input-prot').value) || 0;
+  const carb = parseFloat(document.getElementById('input-carb').value) || 0;
+  const fat = parseFloat(document.getElementById('input-fat').value) || 0;
+
+  if (!name) { showToast('⚠ Name your ration, warrior.'); return; }
+  if (cal <= 0) { showToast('⚠ Enter a calorie value.'); return; }
+
+  logs[meal].push({ name, cal, prot, carb, fat, id: Date.now() });
+  clearInputs();
+  renderLog();
+  updateStats();
+  updateXP();
+  showToast('⚔ ' + name + ' added to the scroll.');
+  if (Math.random() > 0.6) rotate();
+}
+
+function clearInputs() {
+  ['input-name','input-cal','input-prot','input-carb','input-fat'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+}
+
+function deleteFood(meal, id) {
+  logs[meal] = logs[meal].filter(f => f.id !== id);
+  renderLog();
+  updateStats();
+  updateXP();
+}
+
+function renderLog() {
+  ['dawn','midday','dusk','shadow'].forEach(meal => {
+    const el = document.getElementById('items-' + meal);
+    const mealCals = logs[meal].reduce((s,f) => s + f.cal, 0);
+    document.getElementById('cals-' + meal).textContent = mealCals + ' kcal';
+    el.innerHTML = logs[meal].length === 0
+      ? '<div style="padding:0.5rem 1.25rem;font-size:0.78rem;color:#4a4840;font-style:italic;">— Empty —</div>'
+      : logs[meal].map(f => `
+        <div class="food-item">
+          <div class="food-name">${f.name}</div>
+          <div class="food-macros">P ${f.prot}g · C ${f.carb}g · F ${f.fat}g</div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <div class="food-cals">${f.cal}</div>
+            <button class="delete-btn" onclick="deleteFood('${meal}', ${f.id})" title="Remove">✕</button>
+          </div>
+        </div>`).join('');
+  });
+}
+
+function updateStats() {
+  let totals = { cal: 0, prot: 0, carb: 0, fat: 0 };
+  Object.values(logs).flat().forEach(f => {
+    totals.cal += f.cal; totals.prot += f.prot;
+    totals.carb += f.carb; totals.fat += f.fat;
+  });
+
+  document.getElementById('stat-cals').innerHTML = totals.cal + '<span class="stat-unit">kcal</span>';
+  document.getElementById('stat-prot').innerHTML = totals.prot + '<span class="stat-unit">g</span>';
+  document.getElementById('stat-carb').innerHTML = totals.carb + '<span class="stat-unit">g</span>';
+  document.getElementById('stat-fat').innerHTML = totals.fat + '<span class="stat-unit">g</span>';
+  document.getElementById('log-total-cals').textContent = totals.cal + ' kcal total';
+
+  const calPct = Math.min(totals.cal / GOALS.cals * 100, 100);
+  document.getElementById('bar-cals').style.width = calPct + '%';
+  document.getElementById('bar-prot').style.width = Math.min(totals.prot / GOALS.prot * 100, 100) + '%';
+  document.getElementById('bar-carb').style.width = Math.min(totals.carb / GOALS.carb * 100, 100) + '%';
+  document.getElementById('bar-fat').style.width = Math.min(totals.fat / GOALS.fat * 100, 100) + '%';
+
+  const CIRCUMFERENCE = 2 * Math.PI * 68;
+  const offset = CIRCUMFERENCE - (calPct / 100) * CIRCUMFERENCE;
+  document.getElementById('ring-arc').style.strokeDashoffset = offset;
+  document.getElementById('ring-cals').textContent = totals.cal;
+  const rem = Math.max(GOALS.cals - totals.cal, 0);
+  document.getElementById('ring-remaining').textContent = rem.toLocaleString();
+
+  document.getElementById('mn-prot').textContent = totals.prot;
+  document.getElementById('mn-carb').textContent = totals.carb;
+  document.getElementById('mn-fat').textContent = totals.fat;
+  document.getElementById('mb-prot').style.width = Math.min(totals.prot / GOALS.prot * 100, 100) + '%';
+  document.getElementById('mb-carb').style.width = Math.min(totals.carb / GOALS.carb * 100, 100) + '%';
+  document.getElementById('mb-fat').style.width = Math.min(totals.fat / GOALS.fat * 100, 100) + '%';
+}
+
+function updateXP() {
+  const logCount = Object.values(logs).flat().length;
+  const xp = logCount * 40 + waterCups * 25;
+
+  let rank = RANKS[0];
+  let nextXP = RANKS[1].xp;
+  for (let i = RANKS.length - 1; i >= 0; i--) {
+    if (xp >= RANKS[i].xp) { rank = RANKS[i]; nextXP = RANKS[i+1] ? RANKS[i+1].xp : xp; break; }
+  }
+  document.getElementById('rank-name').textContent = rank.name;
+  const pct = Math.min((xp - rank.xp) / (nextXP - rank.xp) * 100, 100);
+  document.getElementById('xp-fill').style.width = pct + '%';
+  document.querySelector('.xp-label').innerHTML = `Discipline XP — <span id="xp-val">${xp}</span> / ${nextXP}`;
+}
+
+buildWaterCups();
+renderLog();
+document.getElementById('input-name').addEventListener('keydown', e => { if (e.key === 'Enter') addFood(); });
+rotate();
+</script>
+</body>
+</html>

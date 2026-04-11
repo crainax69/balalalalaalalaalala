@@ -1,0 +1,67 @@
+header{
+    position:sticky;
+    top: 0px;
+    font-style:inherit ;
+    background-color:rgba(14, 14, 14, 0.716) ;
+    color:rgb(249, 246, 240);
+    height: 100px;
+    text-align: center;
+    
+    
+    
+
+}
+
+header {
+  text-align: center;
+  padding: 10px;
+  top: 0;
+  
+}
+
+body{
+    background-image: url(ezgif-140b16030b7a0d91.gif);
+    background-attachment: fixed;
+}
+
+.nav{
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  top: -20px;
+}
+
+nav a{
+  text-decoration: navajowhite;
+  margin-left: 20px;
+  color: rgb(229, 223, 223);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.about{
+  position: static;
+  padding-top: 70px;
+  color:rgb(248, 228, 228)
+  
+}
+
+
+.about hr {
+  margin: 30px 0;
+  border: 0;
+  height: 1px;
+  background: rgba(220, 20, 60, 0.1);
+  
+} 
+
+.quote {
+  text-align: center;
+  margin-top: 30px;
+  font-style: italic;
+  color: crimson;
+
+}

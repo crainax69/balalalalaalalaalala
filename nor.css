@@ -1,0 +1,56 @@
+.body {
+    background-image:url(ezgif-140b16030b7a0d91.gif)
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.02) 39px, rgba(255,255,255,0.02) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.02) 39px, rgba(255,255,255,0.02) 40px);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    color: var(--rice);
+    min-height: 100vh;
+  }
+
+
+  
+
+
+  header{
+    position:sticky;
+    top: 0;
+    font-style:inherit ;
+    color:rgb(249, 246, 240);
+    height: 100px;
+    text-align: center;
+    background-color: rgba(34, 32, 30, 0.868);
+    
+    display: flex;
+    flex-direction: column; /* stack items vertically */
+    align-items: center;    /* center horizontally */
+    justify-content: center; /* optional, adjust vertical spacing */
+    
+
+}
+
+.im{
+   position: relative;
+   top: -20px;;
+}
+
+body{
+    background-image:url(ezgif-140b16030b7a0d91.gif);
+}
+
+.nav{
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    top: -20px;
+  }
+  
+  nav a{
+    text-decoration: navajowhite;
+    margin-left: 20px;
+    color: rgb(229, 223, 223);
+    font-size: 1rem;
+    font-weight: 500;
+  }
